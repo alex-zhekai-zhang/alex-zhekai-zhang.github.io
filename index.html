@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alex Zhekai Zhang</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Alex Zhekai Zhang, Computer Science, University of California Berkeley.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200..700&display=swap">
+<style>
+/* Layout: sticky name rail on the left (name, contact, section list with scroll progress), resume on the right. Near-grayscale; entries reveal on scroll. */
+:root {
+  --paper: #F3F3F2;
+  --ink: #171717;
+  --ink-2: #6E6E6C;
+  --line: #DCDCDA;
+  --spike: #A6A6A3;
+  --accent: #000000;
+  --dot: rgba(0, 0, 0, .075);
+  --display: "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --body: var(--display);
+  --mono: var(--display);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121212; --ink: #E8E8E6; --ink-2: #8C8C8A; --line: #2B2B2A;
+    --spike: #5F5F5D; --accent: #FFFFFF; --dot: rgba(255, 255, 255, .06); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121212; --ink: #E8E8E6; --ink-2: #8C8C8A; --line: #2B2B2A;
+  --spike: #5F5F5D; --accent: #FFFFFF; --dot: rgba(255, 255, 255, .06); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font: 400 .98rem/1.65 var(--body); -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration-color: var(--spike); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--spike); outline-offset: 3px; }
+
+.page {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+  display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 3rem clamp(2.5rem, 6vw, 5.5rem);
+}
+
+/* name rail */
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 2.5rem); align-self: start; }
+h1 {
+  font: 650 clamp(2.6rem, 6vw, 3.6rem)/.92 var(--display); letter-spacing: -.035em; margin: 0;
+}
+h1 span { display: block; font-weight: 250; color: var(--ink-2); }
+.contact { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; gap: .35rem; font: 400 .82rem/1.4 var(--mono); }
+.contact .email { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.contact .email span { user-select: all; overflow-wrap: anywhere; }
+.contact .email b { color: var(--spike); font-weight: 400; }
+.copy {
+  font: 400 .72rem/1 var(--mono); color: var(--ink-2); background: none; border: 1px solid var(--line);
+  padding: .25rem .4rem; cursor: pointer;
+}
+.copy:hover { color: var(--ink); border-color: var(--ink-2); }
+
+/* resume */
+main { min-width: 0; }
+section + section { margin-top: 3.2rem; }
+h2 {
+  font: 500 .72rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2);
+  margin: 0 0 .4rem; padding-bottom: .7rem; position: relative;
+}
+h2::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); transform-origin: left; transition: transform 1.1s cubic-bezier(.2, .7, .2, 1) .1s; }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1.5rem; padding-block: 1.1rem; }
+.item + .item { border-top: 1px dotted var(--line); }
+h3 { font: 600 1.05rem/1.35 var(--body); margin: 0; }
+.when { font: 400 .78rem/1.6 var(--mono); color: var(--ink-2); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.sub { grid-column: 1 / -1; color: var(--ink-2); font-size: .9rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.item ul, ul.ticks { grid-column: 1 / -1; list-style: none; padding: 0; margin: .55rem 0 0; display: grid; gap: .55rem; max-width: 44rem; }
+.item li, ul.ticks li { position: relative; padding-left: 1.1rem; }
+.item li::before, ul.ticks li::before {
+  content: ""; position: absolute; left: 0; top: .32em; width: 2px; height: 1em; background: var(--spike);
+}
+ul.ticks { margin-top: 1rem; }
+.skills { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .5rem 1.5rem; margin: 1rem 0 0; }
+.skills dt { font: 400 .78rem/1.65 var(--mono); color: var(--ink-2); }
+.skills dd { margin: 0; }
+
+@media (max-width: 760px) {
+  .page { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: static; }
+  .item { grid-template-columns: minmax(0, 1fr); }
+  .when { text-align: left; }
+  .skills { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+  .skills dd + dt { margin-top: .6rem; }
+}
+
+html { scroll-behavior: smooth; }
+body::after {
+  content: ""; position: fixed; inset: -48px 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.3px); background-size: 24px 24px;
+  transform: translateY(calc(var(--dy, 0px) * -1));
+}
+
+/* section list with scroll progress */
+.toc { margin-top: 2.6rem; position: relative; padding-left: 1rem; display: grid; justify-items: start; }
+.toc::before, .toc .fill { content: ""; position: absolute; left: 0; top: .45rem; bottom: .45rem; width: 1px; background: var(--line); }
+.toc .fill { background: var(--ink); transform-origin: top; transform: scaleY(var(--p, 0)); }
+.toc a { font-size: .82rem; line-height: 2; color: var(--ink-2); text-decoration: none; position: relative; transition: color .3s, transform .4s cubic-bezier(.2, .7, .2, 1); }
+.toc a::before {
+  content: ""; position: absolute; left: calc(-1rem - 2px); top: 50%; width: 5px; height: 5px; margin-top: -2.5px;
+  border-radius: 50%; background: var(--ink); transform: scale(0); transition: transform .4s cubic-bezier(.2, .7, .2, 1);
+}
+.toc a:hover { color: var(--ink); }
+.toc a.on { color: var(--ink); transform: translateX(5px); }
+.toc a.on::before { transform: translateX(-5px) scale(1); }
+.progress { display: none; position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 2px; z-index: 11; background: var(--ink); transform-origin: left; transform: scaleX(var(--p, 0)); }
+
+/* duration bars, June 2024 to now */
+.when { display: grid; justify-items: end; align-content: start; gap: .4rem; }
+.dur { display: block; width: 7.5rem; height: 2px; background: var(--line); position: relative; }
+.dur i { position: absolute; top: 0; bottom: 0; left: var(--l, 0); width: var(--w, 0); background: var(--ink-2); transform-origin: left; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1) .3s; }
+.dur i.now::after { content: ""; position: absolute; right: -2px; top: -1.5px; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
+
+/* reveal on scroll (only for content that starts below the fold) */
+.reveal { transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
+.reveal.pre { opacity: 0; transform: translateY(28px); }
+h2.pre::after { transform: scaleX(0); }
+.item li { transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.item li:nth-child(1) { transition-delay: .18s; } .item li:nth-child(2) { transition-delay: .28s; } .item li:nth-child(3) { transition-delay: .38s; }
+.item.pre li { opacity: 0; transform: translateY(12px); }
+.item li::before, ul.ticks li::before { transform-origin: top; transition: transform .6s cubic-bezier(.2, .7, .2, 1) .35s, background .3s; }
+.item.pre li::before, ul.ticks li.pre::before { transform: scaleY(0); }
+.item.pre .dur i { transform: scaleX(0); }
+.item:hover li::before, ul.ticks li:hover::before { background: var(--ink-2); }
+.item h3 { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.item:hover h3 { transform: translateX(4px); }
+
+/* ASCII neuron (monospace is required for the art to line up) */
+.art { margin: 0 0 2.8rem; }
+#neuron {
+  margin: 0; font: 400 7.5px/8px ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  color: var(--ink-2); white-space: pre; overflow: hidden; user-select: none; cursor: crosshair;
+}
+
+@media (max-width: 760px) {
+  .toc { display: none; }
+  .progress { display: block; }
+  .when { justify-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .item li, .dur i, .toc a, .item h3 { transition: none; }
+}
+</style>
+</head>
+<body>
+
+
+<div class="progress" aria-hidden="true"></div>
+<div class="page">
+  <header class="rail">
+    <h1>Alex <span>Zhekai</span> Zhang</h1>
+    <ul class="contact">
+      <li class="email"><span>alex_zhang2<b>@</b>berkeley.edu</span><button class="copy" type="button" id="copy">copy</button></li>
+      <li><a href="https://www.linkedin.com/in/alex-zhang-a78060359/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/alex-zhekai-zhang/" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+    <nav class="toc" aria-label="Sections">
+      <span class="fill" aria-hidden="true"></span>
+      <a href="#education">Education</a>
+      <a href="#research">Research Experience</a>
+      <a href="#projects">Other Projects</a>
+      <a href="#awards">Awards and Honors</a>
+      <a href="#skills">Skills</a>
+    </nav>
+  </header>
+
+  <main>
+    <figure class="art" aria-hidden="true"><pre id="neuron"></pre></figure>
+    <section id="education">
+      <h2>Education</h2>
+      <div class="item">
+        <h3>University of California Berkeley</h3><span class="when">Class of 2030</span>
+        <div class="sub"><span>Computer Science Major</span><span>Berkeley, California</span></div>
+      </div>
+      <div class="item">
+        <h3>Cate School</h3><span class="when">Class of 2026</span>
+        <div class="sub"><span>Graduated Cum Laude and Highest Honors</span><span>Carpinteria, CA</span></div>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Research Experience</h2>
+      <div class="item">
+        <h3>Redwood Center for Theoretical Neuroscience</h3><span class="when">October 2026 – Present<span class="dur" data-s="2026-10" data-e="" aria-hidden="true"><i></i></span></span>
+        <div class="sub"><span>Advisor: Professor Bruno Olshausen</span></div>
+        <ul><li>Investigating standard and complex-valued sparse coding on spiking architectures with different coding schemes, including latency coding, temporal pattern coding, and phase coding; derived novel theoretical framework for generalizing spiking LCA across different coding schemes along with two mappings of spiking LCA on temporally coded SNNs</li></ul>
+      </div>
+      <div class="item">
+        <h3>Independent Project: ACE</h3><span class="when">August 2025 – Present<span class="dur" data-s="2025-08" data-e="" aria-hidden="true"><i></i></span></span>
+        <ul><li>Investigated how additional neuromodulators can improve the RSTDP training of spiking neural networks specifically in non-stationary RL environments; proposed novel 5 factor training rule; preparing 2027 Neuro Inspired Computational Elements conference (NICE) submission.</li></ul>
+      </div>
+      <div class="item">
+        <h3>Independent Project: Morphing with Spikes</h3><span class="when">July 2026 – Present<span class="dur" data-s="2026-07" data-e="" aria-hidden="true"><i></i></span></span>
+        <ul><li>Created theoretical and empirical extension of net2net techniques to spiking neural networks proposing optimization methods for SNN conditions where network preservation fails (under review at ICLR)</li></ul>
+      </div>
+      <div class="item">
+        <h3>Independent Project: EEG Analysis with a Spiking Transformer</h3><span class="when">September 2026 – October 2026<span class="dur" data-s="2026-09" data-e="2026-10" aria-hidden="true"><i></i></span></span>
+        <ul><li>Built a spiking transformer for motor-imagery EEG (PhysioNet EEGMMIDB): 89.21% accuracy on left- vs. right-hand (90 train :13 test subject split and 74.28% on 4-class (per-subject split)).</li></ul>
+      </div>
+      <div class="item">
+        <h3>Missouri State University</h3><span class="when">March 2025 – May 2026<span class="dur" data-s="2025-03" data-e="2026-05" aria-hidden="true"><i></i></span></span>
+        <div class="sub"><span>Advisor: Professor Hui Liu, Computer Science</span></div>
+        <ul>
+          <li>Quantitative analysis of open-source databases on AI integration in Neuroscience research. Presented at the 34th Annual Computational Neuroscience Meeting (CNS), Florence, Italy, July 2025.</li>
+          <li>Reinforced ArCHitEcture Learning (RACHEL), a fast neural architecture search (NAS) framework via ensembling. Published in The National High School Journal of Science; presented at the Eighth Annual Conference on Machine Learning and Systems (MLSys) Young Professionals Symposium (YPS), Santa Clara, CA, May 2025.</li>
+          <li>Prometheus: A recursively self-improving NAS via network morphism. Published in The National High School Journal of Science; presented at the International Conference on Automated Machine Learning (AutoML) 2025 (Non-Archival), New York City, NY, September 2025. Regeneron STS Scholar project, 2026.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>The Ohio State University</h3><span class="when">June – August 2024<span class="dur" data-s="2024-06" data-e="2024-08" aria-hidden="true"><i></i></span></span>
+        <div class="sub"><span>Advisor: Professor Haijun Su, Mechanical and Aerospace Engineering</span></div>
+        <ul>
+          <li>Developed algorithms guiding robotic arms in various manipulation tasks.</li>
+          <li>Handled extensive data collection and preprocessing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Other Projects</h2>
+      <ul class="ticks">
+        <li><strong>Theia</strong> (<a href="https://gettheia.org" target="_blank" rel="noopener">gettheia.org</a>) A chrome extension that catches AI hallucination and sycophancy</li>
+        <li><strong>StudyGPT</strong> (<a href="https://www.studiesgpt.net" target="_blank" rel="noopener">www.studiesgpt.net</a>) A generative AI web service for study with almost 4000 users since its development in 2023.</li>
+      </ul>
+    </section>
+
+    <section id="awards">
+      <h2>Awards and Honors</h2>
+      <ul class="ticks">
+        <li>Regeneron Science Talent Search Scholar (2026)</li>
+        <li>2026 Allan J. Gunther Mathematics Award (Cate School 2026)</li>
+        <li>2026 Hans F. Summers Award (Cate School 2026)</li>
+        <li>Presidential Scholar Semifinalist (2026)</li>
+        <li>2nd Runner-up, MIT EWB Science &amp; Engineering Competition (2025)</li>
+        <li>Chemistry Prize (Cate School, 2025)</li>
+        <li>AIME Qualifier X2 (AIME 2024 and 2025)</li>
+        <li>Stanley M. Durrant Mathematics Prize (Cate School, 2024)</li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Languages</dt><dd>Python, JavaScript, LaTeX</dd>
+        <dt>ML Frameworks &amp; Tools</dt><dd>PyTorch, NumPy, Git</dd>
+        <dt>Research Areas</dt><dd>Spiking neural networks, neuromorphic computing, neural architecture search, sparse coding, reinforcement learning, EEG decoding, robotics</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<script>
+document.getElementById("copy").addEventListener("click", e => {
+  const btn = e.currentTarget, email = "alex_zhang2@berkeley.edu";
+  const done = m => { btn.textContent = m; setTimeout(() => (btn.textContent = "copy"), 1500); };
+  const fallback = () => {
+    const r = document.createRange(); r.selectNodeContents(btn.previousElementSibling);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); done("selected");
+  };
+  try { navigator.clipboard.writeText(email).then(() => done("copied"), fallback); } catch (_) { fallback(); }
+});
+
+
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* duration bars on a shared axis from June 2024 to this month */
+  const now = new Date(), A = 2024 * 12 + 5, B = now.getFullYear() * 12 + now.getMonth() + 1;
+  const mo = s => { const [y, m] = s.split("-").map(Number); return y * 12 + m - 1; };
+  document.querySelectorAll(".dur").forEach(d => {
+    const s = mo(d.dataset.s), e = d.dataset.e ? mo(d.dataset.e) + 1 : B, i = d.firstElementChild;
+    i.style.setProperty("--l", ((s - A) / (B - A)) * 100 + "%");
+    i.style.setProperty("--w", ((e - s) / (B - A)) * 100 + "%");
+    if (!d.dataset.e) i.classList.add("now");
+  });
+
+  /* reveal: only elements below the first screen start hidden, so the page is complete at rest */
+  const els = [...document.querySelectorAll("main h2, .item, ul.ticks li, .skills dt, .skills dd")];
+  els.forEach(el => el.classList.add("reveal"));
+  if (!reduce && "IntersectionObserver" in window) {
+    document.querySelectorAll("ul.ticks, .skills").forEach(list =>
+      [...list.children].forEach((c, k) => (c.style.transitionDelay = Math.min(k, 8) * 60 + "ms")));
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.remove("pre"); io.unobserve(en.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(el => {
+      if (el.getBoundingClientRect().top > innerHeight * .92) { el.classList.add("pre"); io.observe(el); }
+    });
+  }
+
+  /* scroll progress, active section, dot-grid drift */
+  const secs = [...document.querySelectorAll("main section")];
+  const links = [...document.querySelectorAll(".toc a")];
+  let queued = false;
+  function update() {
+    queued = false;
+    const max = root.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    root.style.setProperty("--p", p.toFixed(4));
+    if (!reduce) root.style.setProperty("--dy", ((scrollY * .18) % 24).toFixed(2) + "px");
+    let k = 0;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .35) k = i; });
+    if (p > .995) k = secs.length - 1;
+    links.forEach((a, i) => a.classList.toggle("on", i === k));
+  }
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update);
+  update();
+})();
+
+/* ASCII neuron: dendrites, soma, myelinated axon, terminals. Hover lights it up; spikes run down the axon. */
+(() => {
+  const pre = document.getElementById("neuron");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const RAMP = " .,:;-=+*#%@";
+  const ROWS = 32, CW = 4;
+  let cols = 0, cellH = 8, W = 0, H = 0, base = null, axon = [], soma = null, somaR = 0;
+  let hover = null, spikeT = -1, somaGlow = 0, intro = reduce ? 1 : 0, raf = 0, last = 0, visible = true, nextSpike = 0;
+
+  const rng = seed => () => {
+    seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+
+  function build() {
+    const probe = document.createElement("span");
+    probe.textContent = "0".repeat(40); pre.textContent = ""; pre.appendChild(probe);
+    const cw = probe.getBoundingClientRect().width / 40; pre.removeChild(probe);
+    const lh = parseFloat(getComputedStyle(pre).lineHeight) || 11;
+    cols = Math.max(32, Math.floor(pre.clientWidth / cw));
+    cellH = Math.round((CW * lh) / cw);
+    W = cols * CW; H = ROWS * cellH;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const g = cv.getContext("2d"), R = rng(20);
+    g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
+    g.strokeStyle = "#fff"; g.lineCap = "round";
+
+    const sx = W * .26, sy = H * .5; somaR = H * .2; soma = { x: sx, y: sy };
+    const reach = Math.min(sx, H * .5) * .52;
+    function branch(x, y, a, len, wid, depth) {
+      const x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len;
+      const bend = (R() - .5) * len * .2;
+      g.lineWidth = wid; g.beginPath(); g.moveTo(x, y);
+      g.quadraticCurveTo((x + x2) / 2 - Math.sin(a) * bend, (y + y2) / 2 + Math.cos(a) * bend, x2, y2); g.stroke();
+      if (depth > 0) {
+        const spread = .32 + R() * .3;
+        branch(x2, y2, a - spread, len * (.62 + R() * .14), Math.max(1.6, wid * .62), depth - 1);
+        if (R() < .8) branch(x2, y2, a + spread, len * (.58 + R() * .14), Math.max(1.6, wid * .62), depth - 1);
+      }
+    }
+    [.58, .78, .95, 1.08, 1.25, 1.44, -.35, .32].forEach(f => {
+      const a = Math.PI * f + (R() - .5) * .15;
+      const scale = (f < 0 || f < .4) ? .55 : 1;
+      branch(sx + Math.cos(a) * somaR * .8, sy + Math.sin(a) * somaR * .8, a, reach * scale * (.85 + R() * .3), H * .06, 3);
+    });
+
+    // soma with nucleus
+    const grd = g.createRadialGradient(sx - somaR * .3, sy - somaR * .3, somaR * .1, sx, sy, somaR * 1.05);
+    grd.addColorStop(0, "#fff"); grd.addColorStop(1, "#d8d8d8");
+    g.fillStyle = grd; g.beginPath(); g.ellipse(sx, sy, somaR * 1.15, somaR, 0, 0, 7); g.fill();
+    g.fillStyle = "#7a7a7a"; g.beginPath(); g.arc(sx + somaR * .1, sy, somaR * .4, 0, 7); g.fill();
+    g.fillStyle = "#cfcfcf"; g.beginPath(); g.arc(sx + somaR * .2, sy - somaR * .08, somaR * .12, 0, 7); g.fill();
+
+    // axon: hillock, myelin sheaths with nodes of Ranvier, terminals
+    axon = [];
+    const x0 = sx + somaR * 1.1, x1 = W * .9;
+    const yAt = x => sy + Math.sin(((x - x0) / (x1 - x0)) * Math.PI * 1.6) * H * .09;
+    for (let x = x0; x <= x1; x += 1) axon.push({ x, y: yAt(x) });
+    g.strokeStyle = "#999"; g.lineWidth = 2.2; g.beginPath();
+    axon.forEach((q, k) => (k ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y))); g.stroke();
+    g.fillStyle = "#ddd"; g.beginPath(); g.moveTo(x0 - 2, sy - somaR * .45); g.lineTo(x0 + W * .04, yAt(x0 + W * .04)); g.lineTo(x0 - 2, sy + somaR * .45); g.fill();
+    const seg = Math.max(24, (x1 - x0) / 6), gap = 11;
+    g.strokeStyle = "#e6e6e6"; g.lineWidth = H * .07;
+    for (let x = x0 + W * .05; x + seg - gap < x1 - W * .03; x += seg) {
+      g.beginPath(); g.moveTo(x, yAt(x));
+      for (let xx = x; xx <= x + seg - gap; xx += 2) g.lineTo(xx, yAt(xx));
+      g.stroke();
+    }
+    const end = axon[axon.length - 1];
+    g.strokeStyle = "#bbb"; g.lineWidth = 1.4; g.fillStyle = "#fff";
+    [-.7, -.3, .1, .5, .85].forEach(a => {
+      const len = H * (.16 + R() * .1), ex = end.x + Math.cos(a) * len, ey = end.y + Math.sin(a) * len;
+      g.beginPath(); g.moveTo(end.x, end.y); g.quadraticCurveTo(end.x + len * .5, end.y, ex, ey); g.stroke();
+      g.beginPath(); g.arc(ex, ey, H * .03, 0, 7); g.fill();
+    });
+
+    const d = g.getImageData(0, 0, W, H).data;
+    base = new Float32Array(cols * ROWS);
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < cols; c++) {
+      let s = 0;
+      for (let y = r * cellH; y < (r + 1) * cellH; y++) for (let x = c * CW; x < (c + 1) * CW; x++) s += d[(y * W + x) * 4];
+      base[r * cols + c] = s / (CW * cellH * 255);
+    }
+    render();
+  }
+
+  function render() {
+    const pulse = spikeT >= 0 ? axon[Math.min(axon.length - 1, Math.floor(spikeT * axon.length))] : null;
+    const sig = CW * 4, hs = CW * 9, top = RAMP.length - 1;
+    const shown = Math.floor(intro * (cols + 12));
+    let out = "";
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < cols; c++) {
+        if (c > shown) { out += " "; continue; }
+        let v = base[r * cols + c];
+        const x = (c + .5) * CW, y = (r + .5) * cellH;
+        if (pulse && v > .04) { const dx = x - pulse.x, dy = y - pulse.y; v += 1.3 * Math.exp(-(dx * dx + dy * dy) / (2 * sig * sig)); }
+        if (somaGlow > .01 && v > .04) { const dx = x - soma.x, dy = y - soma.y; v += somaGlow * .7 * Math.exp(-(dx * dx + dy * dy) / (2 * somaR * somaR)); }
+        if (hover) {
+          const dx = x - hover.x, dy = y - hover.y, k = Math.exp(-(dx * dx + dy * dy) / (2 * hs * hs));
+          v += v > .04 ? .5 * k : .16 * k;
+        }
+        if (c > shown - 6 && c <= shown && v > .04) v = 1;            // bright leading edge while drawing in
+        out += RAMP[Math.max(0, Math.min(top, Math.round(v * top)))];
+      }
+      out += "\n";
+    }
+    pre.textContent = out;
+  }
+
+  function frame(t) {
+    raf = 0;
+    const dt = last ? Math.min(50, t - last) : 16; last = t;
+    let active = false;
+    if (intro < 1) { intro = Math.min(1, intro + dt / 1100); active = true; }
+    if (!reduce && visible && !document.hidden && intro >= 1 && spikeT < 0 && t > nextSpike) fire();
+    if (spikeT >= 0) { spikeT += dt / 1300; if (spikeT > 1.05) { spikeT = -1; nextSpike = t + 3600; } active = true; }
+    if (somaGlow > .01) { somaGlow *= .9; active = true; }
+    render();
+    if (active) raf = requestAnimationFrame(frame);
+    else { last = 0; if (!reduce) setTimeout(kick, Math.max(200, nextSpike - t)); }
+  }
+  const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
+  function fire() { if (reduce) return; spikeT = 0; somaGlow = 1; }
+
+  pre.addEventListener("pointermove", e => {
+    const b = pre.getBoundingClientRect();
+    hover = { x: ((e.clientX - b.left) / b.width) * W, y: ((e.clientY - b.top) / b.height) * H };
+    if (Math.hypot(hover.x - soma.x, hover.y - soma.y) < somaR * 1.3 && spikeT < 0) fire();
+    if (raf) return; render();
+  });
+  pre.addEventListener("pointerleave", () => { hover = null; if (!raf) render(); });
+  pre.addEventListener("click", () => { if (spikeT < 0) { fire(); kick(); } });
+
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }).observe(pre);
+  let lastW = 0;
+  new ResizeObserver(() => { if (Math.abs(pre.clientWidth - lastW) > 4) { lastW = pre.clientWidth; build(); } }).observe(pre);
+  lastW = pre.clientWidth; build();
+  nextSpike = performance.now() + 1600;
+  kick();
+})();
+</script>
+
+</body>
+</html>
