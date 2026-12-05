@@ -53,6 +53,12 @@ a:hover { color: var(--accent); }
 
 /* name rail */
 .rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 2.5rem); align-self: start; }
+.me {
+  display: block; width: 8.5rem; max-width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  margin-bottom: 1.6rem; background: var(--line);
+  filter: grayscale(1) contrast(1.03); transition: filter .6s ease;
+}
+.me:hover { filter: none; }
 h1 {
   font: 650 clamp(2.6rem, 6vw, 3.6rem)/.92 var(--display); letter-spacing: -.035em; margin: 0;
 }
@@ -149,12 +155,13 @@ h2.pre::after { transform: scaleX(0); }
 
 @media (max-width: 760px) {
   .toc { display: none; }
+  .me { width: 7rem; }
   .progress { display: block; }
   .when { justify-items: start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal, .item li, .dur i, .toc a, .item h3 { transition: none; }
+  .reveal, .item li, .dur i, .toc a, .item h3, .me { transition: none; }
 }
 </style>
 </head>
@@ -164,6 +171,7 @@ h2.pre::after { transform: scaleX(0); }
 <div class="progress" aria-hidden="true"></div>
 <div class="page">
   <header class="rail">
+    <img class="me" src="profile.jpg" alt="Alex Zhekai Zhang" width="600" height="750">
     <h1>Alex <span>Zhekai</span> Zhang</h1>
     <ul class="contact">
       <li class="email"><span>alex_zhang2<b>@</b>berkeley.edu</span><button class="copy" type="button" id="copy">copy</button></li>
